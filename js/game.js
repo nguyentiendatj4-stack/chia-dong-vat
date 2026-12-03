@@ -38,7 +38,9 @@ class AnimalDivideGame {
     this.btnModalNext = document.getElementById('btn-modal-next');
 
     this.levelsOverlay = document.getElementById('levels-overlay');
+    this.levelsTabs = document.getElementById('levels-tabs');
     this.levelsGrid = document.getElementById('levels-grid');
+    this.levelPage = 0;
 
     this.btnLevels = document.getElementById('btn-levels');
     this.btnCloseLevels = document.getElementById('btn-close-levels');
@@ -157,6 +159,7 @@ class AnimalDivideGame {
     });
 
     this.btnLevels.addEventListener('click', () => {
+      this.levelPage = Math.floor(this.currentLevelIdx / 40);
       this.renderLevelsGrid();
       this.levelsOverlay.classList.remove('hidden');
     });
@@ -201,8 +204,30 @@ class AnimalDivideGame {
   }
 
   renderLevelsGrid() {
+    const pageSize = 40;
+    const totalPages = Math.ceil(LEVELS.length / pageSize);
+
+    // Render tabs 1-40, 41-80, ...
+    this.levelsTabs.innerHTML = '';
+    for (let p = 0; p < totalPages; p++) {
+      const start = p * pageSize + 1;
+      const end = Math.min(LEVELS.length, (p + 1) * pageSize);
+      const tab = document.createElement('button');
+      tab.className = 'tab-btn' + (p === this.levelPage ? ' active' : '');
+      tab.textContent = `${start}-${end}`;
+      tab.addEventListener('click', () => {
+        this.levelPage = p;
+        this.renderLevelsGrid();
+      });
+      this.levelsTabs.appendChild(tab);
+    }
+
     this.levelsGrid.innerHTML = '';
-    LEVELS.forEach((lvl, idx) => {
+    const startIdx = this.levelPage * pageSize;
+    const endIdx = Math.min(LEVELS.length, startIdx + pageSize);
+
+    for (let idx = startIdx; idx < endIdx; idx++) {
+      const lvl = LEVELS[idx];
       const done = this.completedLevels.has(lvl.id);
       const btn = document.createElement('button');
       btn.className = 'level-tile';
@@ -214,7 +239,7 @@ class AnimalDivideGame {
       btn.appendChild(num);
 
       const sub = document.createElement('small');
-      sub.textContent = done ? '✓ Đạt' : `${lvl.animals.length} con`;
+      sub.textContent = done ? '✓' : `${lvl.animals.length} con`;
       btn.appendChild(sub);
 
       btn.addEventListener('click', () => {
@@ -222,7 +247,8 @@ class AnimalDivideGame {
         this.loadLevel(idx);
       });
       this.levelsGrid.appendChild(btn);
-    });
+    }
+    this.levelsGrid.scrollTop = 0;
   }
 
   loadLevel(idx) {
@@ -556,7 +582,7 @@ class AnimalDivideGame {
     this.resultTitle.textContent = `Qua Màn ${level.id}!`;
     const isLast = this.currentLevelIdx === LEVELS.length - 1;
     this.resultDesc.textContent = isLast
-      ? 'Xuất sắc! Bạn đã chinh phục tất cả 16 màn chơi!'
+      ? `Xuất sắc! Bạn đã chinh phục tất cả ${LEVELS.length} màn chơi!`
       : 'Đàn cừu bên Trái và đàn sói bên Phải đã được ngăn cách an toàn!';
     this.btnModalNext.textContent = isLast ? 'Chơi từ Màn 1' : 'Màn tiếp theo';
     this.btnModalNext.classList.remove('hidden');

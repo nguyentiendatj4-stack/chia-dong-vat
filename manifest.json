@@ -1,0 +1,18 @@
+{
+  "name": "Vẽ Đường Chia Động Vật",
+  "short_name": "Chia Động Vật",
+  "description": "Game giải đố vẽ dây đàn hồi ngăn cách Cừu và Sói",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#bae6fd",
+  "theme_color": "#48c736",
+  "icons": [
+    {
+      "src": "icons/app-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

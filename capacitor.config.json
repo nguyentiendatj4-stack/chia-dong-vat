@@ -1,0 +1,13 @@
+{
+  "appId": "com.gamedvat.chiadongvat",
+  "appName": "Chia Động Vật",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "ios": {
+    "contentInset": "never",
+    "preferredContentMode": "mobile",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false,
+    "backgroundColor": "#bae6fd"
+  }
+}

@@ -1,0 +1,62 @@
+name: Build iOS IPA (Chia Dong Vat)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-ipa:
+    runs-on: macos-14
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies & prepare www
+        run: |
+          npm install
+          npm run prepare:www
+
+      - name: Add & sync iOS Capacitor project
+        run: |
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Apply App Icon (1024x1024)
+        run: |
+          ICON_DST="ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png"
+          if [ -f "icons/app-icon.png" ] && [ -f "$ICON_DST" ]; then
+            sips -z 1024 1024 icons/app-icon.png --out "$ICON_DST"
+          fi
+
+      - name: Build unsigned iOS .app via Xcode
+        run: |
+          xcodebuild \
+            -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package .ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -r -y ChiaDongVat.ipa Payload
+          ls -lh ChiaDongVat.ipa
+
+      - name: Upload ChiaDongVat.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChiaDongVat-iOS-IPA
+          path: ChiaDongVat.ipa
+          retention-days: 30

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Chia Động Vật" />
+  <meta name="theme-color" content="#bae6fd" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/app-icon.png" />
+  <title>Vẽ Đường Chia Động Vật</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Nền trời mây trôi nhẹ nhàng -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <div id="app">
+    <!-- TOP GAME HUD gọn đẹp (đã bỏ 3 sao và thanh dây) -->
+    <header class="game-hud">
+      <div class="hud-top-row">
+        <button id="btn-levels" class="hud-level-btn" title="Chọn màn chơi">
+          <span class="level-num" id="level-num">1</span>
+          <span class="level-meta">
+            <span class="level-name" id="level-name">Khởi động chữ S</span>
+            <span class="level-sub" id="level-sub">Màn 1 / 16</span>
+          </span>
+          <svg class="icon-xs chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <div class="hud-versus" title="Mục tiêu: Cừu sang Trái · Sói sang Phải">
+          <div class="team-pill team-sheep">
+            <svg class="animal-svg" viewBox="0 0 24 24">
+              <circle cx="9" cy="11" r="5" fill="#fff" stroke="#475569" stroke-width="1.6"/>
+              <circle cx="15" cy="11" r="5" fill="#fff" stroke="#475569" stroke-width="1.6"/>
+              <circle cx="12" cy="8" r="5" fill="#fff" stroke="#475569" stroke-width="1.6"/>
+              <ellipse cx="14" cy="13.5" rx="4.5" ry="3.8" fill="#f5d0ab" stroke="#475569" stroke-width="1.5"/>
+              <circle cx="15.2" cy="13" r="1" fill="#1e293b"/>
+            </svg>
+            <span class="team-count" id="count-sheep">3</span>
+          </div>
+          <span class="vs-tag">VS</span>
+          <div class="team-pill team-wolf">
+            <span class="team-count" id="count-wolf">3</span>
+            <svg class="animal-svg" viewBox="0 0 24 24">
+              <path d="M5 10 L4 4 L10 8 Z" fill="#64748b" stroke="#1e293b" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M19 10 L20 4 L14 8 Z" fill="#64748b" stroke="#1e293b" stroke-width="1.5" stroke-linejoin="round"/>
+              <ellipse cx="12" cy="13" rx="7" ry="6" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>
+              <ellipse cx="12" cy="15.5" rx="4" ry="2.6" fill="#cbd5e1"/>
+              <circle cx="12" cy="14.6" r="1.2" fill="#0f172a"/>
+              <circle cx="9.2" cy="11.8" r="1.3" fill="#fde047"/>
+              <circle cx="14.8" cy="11.8" r="1.3" fill="#fde047"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="hud-right-group">
+          <div class="hud-progress-chip" id="progress-pill" title="Số màn đã vượt qua">
+            <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span id="progress-text">0/16</span>
+          </div>
+          <button id="btn-sound" class="hud-circle-btn" title="Bật/Tắt âm thanh" aria-label="Âm thanh">
+            <svg id="icon-sound-on" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="icon-sound-off" class="icon-sm hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SÂN CHƠI CHÍNH -->
+    <main class="stage-wrapper">
+      <div class="canvas-frame">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Vòng đếm ngược SVG tròn góc phải trên -->
+        <div id="countdown-ring" class="countdown-ring hidden">
+          <svg viewBox="0 0 68 68">
+            <circle class="ring-bg" cx="34" cy="34" r="28"></circle>
+            <circle id="ring-progress" class="ring-fg" cx="34" cy="34" r="28"></circle>
+          </svg>
+          <span id="countdown-badge" class="ring-text">5</span>
+        </div>
+
+        <!-- Trạng thái vẽ dở -->
+        <div id="draw-status" class="draw-status hidden">
+          <span class="pulse-dot"></span>
+          <span>Chạm đầu dây vàng để vẽ tiếp · Kéo ngược để lùi</span>
+        </div>
+
+        <!-- Thông báo nhanh -->
+        <div id="toast" class="toast hidden"></div>
+
+        <!-- Overlay Kết quả Thắng / Thua -->
+        <div id="result-overlay" class="overlay hidden">
+          <div class="modal-card">
+            <div class="modal-badge" id="result-ribbon">CHIẾN THẮNG</div>
+
+            <div id="result-win-emblem" class="result-emblem">
+              <svg viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="28" fill="#dcfce7" stroke="#22c55e" stroke-width="4"/>
+                <path d="M20 33.5L28 41.5L45 23.5" stroke="#16a34a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div id="result-lose-emblem" class="result-emblem hidden">
+              <svg viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="28" fill="#fee2e2" stroke="#ef4444" stroke-width="4"/>
+                <path d="M23 23L41 41M41 23L23 41" stroke="#dc2626" stroke-width="5.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <h2 id="result-title">Qua Màn 1!</h2>
+            <p id="result-desc">Đàn cừu đã an toàn tuyệt đối!</p>
+            <div class="modal-actions">
+              <button id="btn-modal-retry" class="btn btn-ghost">Chơi lại</button>
+              <button id="btn-modal-next" class="btn btn-primary">Màn tiếp theo</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlay Chọn màn -->
+        <div id="levels-overlay" class="overlay hidden">
+          <div class="modal-card levels-card">
+            <div class="modal-header">
+              <h2>Chọn Màn Chơi</h2>
+              <button id="btn-close-levels" class="close-btn" aria-label="Đóng">
+                <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            <div id="levels-grid" class="levels-grid"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- BOTTOM GAME DOCK -->
+    <footer class="action-dock">
+      <button id="btn-undo" class="dock-btn dock-undo" title="Lùi lại 1 đoạn dây (Ctrl+Z)" disabled>
+        <span class="dock-icon">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 14L4 9l5-5"></path>
+            <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+          </svg>
+        </span>
+        <span class="dock-text">Lùi dây</span>
+      </button>
+
+      <button id="btn-clear" class="dock-btn dock-clear" title="Xóa dây đang vẽ" disabled>
+        <span class="dock-icon">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18"></path>
+            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+          </svg>
+        </span>
+        <span class="dock-text">Xóa dây</span>
+      </button>
+
+      <button id="btn-hint" class="dock-btn dock-hint" title="Hiện đường gợi ý">
+        <span class="dock-icon">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18h6"></path>
+            <path d="M10 22h4"></path>
+            <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path>
+          </svg>
+        </span>
+        <span class="dock-text">Gợi ý</span>
+      </button>
+
+      <button id="btn-reset" class="dock-btn dock-reset" title="Chơi lại màn này">
+        <span class="dock-icon">
+          <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+        </span>
+        <span class="dock-text">Chơi lại</span>
+      </button>
+    </footer>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-// 199 màn chơi: 16 màn thiết kế thủ công + 183 màn sinh theo thuật toán bảo chứng 100% giải được
+// 199 màn chơi: 10 màn khởi đầu thủ công + 189 màn sinh có độ khó tăng dần rõ rệt & KHÔNG trùng lặp
 // Luật: Cừu (sheep) về bên TRÁI, Sói (wolf) về bên PHẢI.
 
 const HANDCRAFTED_LEVELS = [
@@ -119,49 +119,8 @@ const HANDCRAFTED_LEVELS = [
   },
   {
     id: 5,
-    name: 'Mê cung nông trại',
-    countdown: 6,
-    animals: [
-      { type: 'wolf', x: 0.27, y: 0.20 },
-      { type: 'wolf', x: 0.66, y: 0.23 },
-      { type: 'sheep', x: 0.84, y: 0.20 },
-      { type: 'sheep', x: 0.17, y: 0.39 },
-      { type: 'wolf', x: 0.38, y: 0.43 },
-      { type: 'sheep', x: 0.62, y: 0.42 },
-      { type: 'sheep', x: 0.85, y: 0.47 },
-      { type: 'sheep', x: 0.41, y: 0.63 },
-      { type: 'wolf', x: 0.63, y: 0.63 },
-      { type: 'wolf', x: 0.17, y: 0.67 },
-      { type: 'sheep', x: 0.34, y: 0.83 },
-      { type: 'wolf', x: 0.81, y: 0.77 },
-    ],
-    hintPath: [
-      { x: 0.50, y: 0.00 },
-      { x: 0.50, y: 0.08 },
-      { x: 0.11, y: 0.08 },
-      { x: 0.11, y: 0.28 },
-      { x: 0.29, y: 0.32 },
-      { x: 0.29, y: 0.54 },
-      { x: 0.07, y: 0.54 },
-      { x: 0.07, y: 0.82 },
-      { x: 0.25, y: 0.77 },
-      { x: 0.27, y: 0.56 },
-      { x: 0.49, y: 0.54 },
-      { x: 0.49, y: 0.32 },
-      { x: 0.75, y: 0.32 },
-      { x: 0.75, y: 0.10 },
-      { x: 0.94, y: 0.10 },
-      { x: 0.94, y: 0.58 },
-      { x: 0.72, y: 0.54 },
-      { x: 0.52, y: 0.56 },
-      { x: 0.52, y: 0.92 },
-      { x: 0.50, y: 1.00 },
-    ],
-  },
-  {
-    id: 6,
     name: 'Đổi chỗ hoàn hảo',
-    countdown: 6,
+    countdown: 5,
     animals: [
       { type: 'wolf', x: 0.20, y: 0.24 },
       { type: 'wolf', x: 0.35, y: 0.42 },
@@ -186,7 +145,84 @@ const HANDCRAFTED_LEVELS = [
     ],
   },
   {
+    id: 6,
+    name: 'Hình thoi',
+    countdown: 5,
+    animals: [
+      { type: 'wolf', x: 0.50, y: 0.22 },
+      { type: 'wolf', x: 0.22, y: 0.50 },
+      { type: 'wolf', x: 0.78, y: 0.50 },
+      { type: 'wolf', x: 0.50, y: 0.78 },
+      { type: 'sheep', x: 0.24, y: 0.24 },
+      { type: 'sheep', x: 0.76, y: 0.24 },
+      { type: 'sheep', x: 0.24, y: 0.76 },
+      { type: 'sheep', x: 0.76, y: 0.76 },
+    ],
+    hintPath: [
+      { x: 0.50, y: 0.00 },
+      { x: 0.37, y: 0.14 },
+      { x: 0.37, y: 0.36 },
+      { x: 0.63, y: 0.36 },
+      { x: 0.63, y: 0.12 },
+      { x: 0.90, y: 0.12 },
+      { x: 0.90, y: 0.38 },
+      { x: 0.64, y: 0.39 },
+      { x: 0.64, y: 0.62 },
+      { x: 0.37, y: 0.62 },
+      { x: 0.36, y: 0.39 },
+      { x: 0.10, y: 0.39 },
+      { x: 0.10, y: 0.62 },
+      { x: 0.37, y: 0.65 },
+      { x: 0.37, y: 0.90 },
+      { x: 0.63, y: 0.90 },
+      { x: 0.64, y: 0.64 },
+      { x: 0.90, y: 0.64 },
+      { x: 0.90, y: 0.91 },
+      { x: 0.50, y: 0.95 },
+      { x: 0.50, y: 1.00 },
+    ],
+  },
+  {
     id: 7,
+    name: 'Hai hòn đảo',
+    countdown: 5,
+    animals: [
+      { type: 'wolf', x: 0.24, y: 0.24 },
+      { type: 'sheep', x: 0.44, y: 0.24 },
+      { type: 'wolf', x: 0.68, y: 0.24 },
+      { type: 'sheep', x: 0.84, y: 0.24 },
+      { type: 'sheep', x: 0.20, y: 0.74 },
+      { type: 'wolf', x: 0.38, y: 0.74 },
+      { type: 'sheep', x: 0.62, y: 0.74 },
+      { type: 'wolf', x: 0.82, y: 0.74 },
+    ],
+    hintPath: [
+      { x: 0.50, y: 0.00 },
+      { x: 0.50, y: 0.09 },
+      { x: 0.11, y: 0.10 },
+      { x: 0.11, y: 0.38 },
+      { x: 0.34, y: 0.38 },
+      { x: 0.34, y: 0.13 },
+      { x: 0.56, y: 0.13 },
+      { x: 0.56, y: 0.39 },
+      { x: 0.76, y: 0.39 },
+      { x: 0.76, y: 0.12 },
+      { x: 0.94, y: 0.12 },
+      { x: 0.94, y: 0.46 },
+      { x: 0.49, y: 0.48 },
+      { x: 0.49, y: 0.60 },
+      { x: 0.30, y: 0.60 },
+      { x: 0.30, y: 0.89 },
+      { x: 0.50, y: 0.89 },
+      { x: 0.51, y: 0.60 },
+      { x: 0.73, y: 0.60 },
+      { x: 0.73, y: 0.91 },
+      { x: 0.50, y: 0.95 },
+      { x: 0.50, y: 1.00 },
+    ],
+  },
+  {
+    id: 8,
     name: 'Đường chéo tử thần',
     countdown: 6,
     animals: [
@@ -219,44 +255,6 @@ const HANDCRAFTED_LEVELS = [
       { x: 0.64, y: 0.90 },
       { x: 0.65, y: 0.66 },
       { x: 0.90, y: 0.66 },
-      { x: 0.90, y: 0.91 },
-      { x: 0.50, y: 0.95 },
-      { x: 0.50, y: 1.00 },
-    ],
-  },
-  {
-    id: 8,
-    name: 'Hình thoi',
-    countdown: 5,
-    animals: [
-      { type: 'wolf', x: 0.50, y: 0.22 },
-      { type: 'wolf', x: 0.22, y: 0.50 },
-      { type: 'wolf', x: 0.78, y: 0.50 },
-      { type: 'wolf', x: 0.50, y: 0.78 },
-      { type: 'sheep', x: 0.24, y: 0.24 },
-      { type: 'sheep', x: 0.76, y: 0.24 },
-      { type: 'sheep', x: 0.24, y: 0.76 },
-      { type: 'sheep', x: 0.76, y: 0.76 },
-    ],
-    hintPath: [
-      { x: 0.50, y: 0.00 },
-      { x: 0.37, y: 0.14 },
-      { x: 0.37, y: 0.36 },
-      { x: 0.63, y: 0.36 },
-      { x: 0.63, y: 0.12 },
-      { x: 0.90, y: 0.12 },
-      { x: 0.90, y: 0.38 },
-      { x: 0.64, y: 0.39 },
-      { x: 0.64, y: 0.62 },
-      { x: 0.37, y: 0.62 },
-      { x: 0.36, y: 0.39 },
-      { x: 0.10, y: 0.39 },
-      { x: 0.10, y: 0.62 },
-      { x: 0.37, y: 0.65 },
-      { x: 0.37, y: 0.90 },
-      { x: 0.63, y: 0.90 },
-      { x: 0.64, y: 0.64 },
-      { x: 0.90, y: 0.64 },
       { x: 0.90, y: 0.91 },
       { x: 0.50, y: 0.95 },
       { x: 0.50, y: 1.00 },
@@ -296,47 +294,49 @@ const HANDCRAFTED_LEVELS = [
   },
   {
     id: 10,
-    name: 'Hai hòn đảo',
+    name: 'Mê cung nông trại',
     countdown: 6,
     animals: [
-      { type: 'wolf', x: 0.24, y: 0.24 },
-      { type: 'sheep', x: 0.44, y: 0.24 },
-      { type: 'wolf', x: 0.68, y: 0.24 },
-      { type: 'sheep', x: 0.84, y: 0.24 },
-      { type: 'sheep', x: 0.20, y: 0.74 },
-      { type: 'wolf', x: 0.38, y: 0.74 },
-      { type: 'sheep', x: 0.62, y: 0.74 },
-      { type: 'wolf', x: 0.82, y: 0.74 },
+      { type: 'wolf', x: 0.27, y: 0.20 },
+      { type: 'wolf', x: 0.66, y: 0.23 },
+      { type: 'sheep', x: 0.84, y: 0.20 },
+      { type: 'sheep', x: 0.17, y: 0.39 },
+      { type: 'wolf', x: 0.38, y: 0.43 },
+      { type: 'sheep', x: 0.62, y: 0.42 },
+      { type: 'sheep', x: 0.85, y: 0.47 },
+      { type: 'sheep', x: 0.41, y: 0.63 },
+      { type: 'wolf', x: 0.63, y: 0.63 },
+      { type: 'wolf', x: 0.17, y: 0.67 },
+      { type: 'sheep', x: 0.34, y: 0.83 },
+      { type: 'wolf', x: 0.81, y: 0.77 },
     ],
     hintPath: [
       { x: 0.50, y: 0.00 },
-      { x: 0.50, y: 0.09 },
-      { x: 0.11, y: 0.10 },
-      { x: 0.11, y: 0.38 },
-      { x: 0.34, y: 0.38 },
-      { x: 0.34, y: 0.13 },
-      { x: 0.56, y: 0.13 },
-      { x: 0.56, y: 0.39 },
-      { x: 0.76, y: 0.39 },
-      { x: 0.76, y: 0.12 },
-      { x: 0.94, y: 0.12 },
-      { x: 0.94, y: 0.46 },
-      { x: 0.49, y: 0.48 },
-      { x: 0.49, y: 0.60 },
-      { x: 0.30, y: 0.60 },
-      { x: 0.30, y: 0.89 },
-      { x: 0.50, y: 0.89 },
-      { x: 0.51, y: 0.60 },
-      { x: 0.73, y: 0.60 },
-      { x: 0.73, y: 0.91 },
-      { x: 0.50, y: 0.95 },
+      { x: 0.50, y: 0.08 },
+      { x: 0.11, y: 0.08 },
+      { x: 0.11, y: 0.28 },
+      { x: 0.29, y: 0.32 },
+      { x: 0.29, y: 0.54 },
+      { x: 0.07, y: 0.54 },
+      { x: 0.07, y: 0.82 },
+      { x: 0.25, y: 0.77 },
+      { x: 0.27, y: 0.56 },
+      { x: 0.49, y: 0.54 },
+      { x: 0.49, y: 0.32 },
+      { x: 0.75, y: 0.32 },
+      { x: 0.75, y: 0.10 },
+      { x: 0.94, y: 0.10 },
+      { x: 0.94, y: 0.58 },
+      { x: 0.72, y: 0.54 },
+      { x: 0.52, y: 0.56 },
+      { x: 0.52, y: 0.92 },
       { x: 0.50, y: 1.00 },
     ],
   },
 ];
 
 // ============================================================================
-// BỘ SINH 189 MÀN TIẾP THEO (TỔNG 199 MÀN) — BẢO CHỨNG 100% GIẢI ĐƯỢC + CÓ GỢI Ý
+// BỘ SINH 189 MÀN TIẾP THEO (11 -> 199) — ĐỘ KHÓ TĂNG DẦN & 100% KHÔNG TRÙNG NHAU
 // ============================================================================
 
 function mulberry32(seed) {
@@ -400,160 +400,264 @@ const REGION_NAMES = [
   'Huyền thoại nông trại',
 ];
 
-// Sinh đường dây đơn (không bao giờ tự cắt) đi từ (0.5, 0) xuống (0.5, 1)
-function generateValidPath(id, rand) {
-  const style = id % 4;
-  const difficulty = Math.min(1, (id - 11) / 170);
+// 7 bậc độ khó tăng dần rõ rệt từ Màn 11 -> Màn 199
+function getTierConfig(id) {
+  if (id <= 30)  return { targetTotal: 7,  turns: 2, swapBias: 0.45, minGap: 0.160, pathPad: 0.068, countdown: 5 };
+  if (id <= 60)  return { targetTotal: 8,  turns: 3, swapBias: 0.65, minGap: 0.152, pathPad: 0.066, countdown: 5 };
+  if (id <= 90)  return { targetTotal: 10, turns: 4, swapBias: 0.85, minGap: 0.144, pathPad: 0.063, countdown: 5 };
+  if (id <= 125) return { targetTotal: 11, turns: 4, swapBias: 1.05, minGap: 0.138, pathPad: 0.060, countdown: 6 };
+  if (id <= 155) return { targetTotal: 12, turns: 5, swapBias: 1.25, minGap: 0.132, pathPad: 0.058, countdown: 6 };
+  if (id <= 180) return { targetTotal: 14, turns: 5, swapBias: 1.45, minGap: 0.126, pathPad: 0.055, countdown: 6 };
+  return           { targetTotal: 15, turns: 6, swapBias: 1.70, minGap: 0.120, pathPad: 0.053, countdown: 7 };
+}
+
+// 8 kiểu đường dây đơn (y tăng dần nghiêm ngặt -> 100% KHÔNG BAO GIỜ tự cắt!)
+function generateValidPath(style, turns, rand) {
   const pts = [{ x: 0.5, y: 0.0 }];
+  const clampX = (v) => Number(Math.max(0.09, Math.min(0.91, v)).toFixed(3));
+  const clampY = (v) => Number(Math.max(0.07, Math.min(0.94, v)).toFixed(3));
 
   if (style === 0) {
-    // Kiểu 1: Sóng ngang Ziczac tăng dần số tầng (3 -> 6 tầng)
-    const bands = 3 + Math.floor(difficulty * 3 + rand() * 0.99);
-    const dirStart = rand() < 0.5 ? -1 : 1;
+    // 1. Ziczac hộp ngang đều
+    const bands = turns;
+    const startDir = rand() < 0.5 ? -1 : 1;
     for (let i = 0; i < bands; i++) {
-      const y1 = 0.09 + (i / bands) * 0.82;
-      const y2 = 0.09 + ((i + 0.55) / bands) * 0.82;
-      const dir = i % 2 === 0 ? dirStart : -dirStart;
-      const reach = 0.24 + rand() * 0.16; // 0.24..0.40 tính từ tâm 0.5
-      const xPeak = Math.max(0.1, Math.min(0.9, 0.5 + dir * reach));
-      pts.push({ x: xPeak, y: y1 });
-      pts.push({ x: xPeak, y: y2 });
+      const y1 = 0.09 + (i / bands) * 0.81;
+      const y2 = 0.09 + ((i + 0.58) / bands) * 0.81;
+      const dir = i % 2 === 0 ? startDir : -startDir;
+      const reach = 0.25 + rand() * 0.15;
+      const xPeak = clampX(0.5 + dir * reach);
+      pts.push({ x: xPeak, y: clampY(y1) });
+      pts.push({ x: xPeak, y: clampY(y2) });
+    }
+    pts.push({ x: 0.5, y: 0.95 });
+  } else if (style === 1) {
+    // 2. Đường sóng sin nhọn nhiều nhịp
+    const count = turns + 2;
+    const phase = rand() * Math.PI * 2;
+    const freq = 1.65 + rand() * 0.75;
+    for (let i = 1; i <= count; i++) {
+      const y = 0.08 + (i / (count + 1)) * 0.84;
+      const amp = 0.26 + (i % 2 === 0 ? 0.12 : 0.06) + rand() * 0.04;
+      const x = clampX(0.5 + Math.sin(phase + i * freq) * amp);
+      pts.push({ x, y: clampY(y) });
+    }
+    pts.push({ x: 0.5, y: 0.95 });
+  } else if (style === 2) {
+    // 3. Chữ S rộng + gờ phụ ở giữa
+    const dir = rand() < 0.5 ? -1 : 1;
+    const xA = clampX(0.5 + dir * (0.33 + rand() * 0.07));
+    const xB = clampX(0.5 - dir * (0.33 + rand() * 0.07));
+    const ySplit = 0.38 + rand() * 0.24;
+    pts.push({ x: 0.5, y: 0.08 });
+    pts.push({ x: xA, y: clampY(0.11 + rand() * 0.04) });
+    if (turns >= 4) {
+      pts.push({ x: clampX(0.5 + dir * 0.12), y: clampY(ySplit * 0.58) });
+      pts.push({ x: xA, y: clampY(ySplit * 0.85) });
+    } else {
+      pts.push({ x: xA, y: clampY(ySplit - 0.05) });
+    }
+    pts.push({ x: xB, y: clampY(ySplit + 0.05) });
+    if (turns >= 5) {
+      pts.push({ x: clampX(0.5 - dir * 0.10), y: clampY(ySplit + (0.9 - ySplit) * 0.52) });
+      pts.push({ x: xB, y: clampY(0.87 - rand() * 0.03) });
+    } else {
+      pts.push({ x: xB, y: clampY(0.88 - rand() * 0.03) });
     }
     pts.push({ x: 0.5, y: 0.94 });
-  } else if (style === 1) {
-    // Kiểu 2: Chữ S lớn uốn lượn (hoán đổi đàn) + sóng phụ
-    const flip = rand() < 0.5 ? 1 : -1;
-    const xLeft = 0.11 + rand() * 0.06;
-    const xRight = 0.83 + rand() * 0.06;
-    const yMid = 0.42 + rand() * 0.16;
-    const xA = flip > 0 ? xLeft : xRight;
-    const xB = flip > 0 ? xRight : xLeft;
-
-    pts.push({ x: 0.5, y: 0.09 });
-    pts.push({ x: xA, y: 0.11 + rand() * 0.04 });
-    pts.push({ x: xA, y: yMid - 0.06 });
-    pts.push({ x: 0.5 + flip * 0.08, y: yMid });
-    pts.push({ x: xB, y: yMid + 0.06 });
-    pts.push({ x: xB, y: 0.88 - rand() * 0.04 });
-    pts.push({ x: 0.5, y: 0.93 });
-  } else if (style === 2) {
-    // Kiểu 3: Sóng sin mượt nhiều nhịp (4 -> 8 nút y tăng dần nghiêm ngặt)
-    const waves = 4 + Math.floor(difficulty * 4);
-    const phase = rand() * Math.PI * 2;
-    const amp = 0.26 + rand() * 0.13;
-    for (let i = 1; i <= waves; i++) {
-      const t = i / (waves + 1);
-      const y = 0.08 + t * 0.84;
-      const x = Math.max(0.11, Math.min(0.89, 0.5 + Math.sin(phase + i * 2.15) * amp));
-      pts.push({ x, y });
+  } else if (style === 3) {
+    // 4. Bậc thang bất đối xứng (túi sâu một bên, hẹp bên kia)
+    const steps = turns + 1;
+    let side = rand() < 0.5 ? -1 : 1;
+    for (let i = 0; i < steps; i++) {
+      const yTop = 0.09 + (i / steps) * 0.80;
+      const yBot = 0.09 + ((i + 0.65) / steps) * 0.80;
+      const depth = i % 2 === 0 ? 0.34 + rand() * 0.07 : 0.16 + rand() * 0.12;
+      const xVal = clampX(0.5 + side * depth);
+      pts.push({ x: xVal, y: clampY(yTop) });
+      pts.push({ x: xVal, y: clampY(yBot) });
+      side = -side;
+    }
+    pts.push({ x: 0.5, y: 0.95 });
+  } else if (style === 4) {
+    // 5. Đường chéo Z răng cưa
+    const segs = turns + 1;
+    const startSide = rand() < 0.5 ? -1 : 1;
+    for (let i = 0; i < segs; i++) {
+      const y = 0.10 + (i / Math.max(1, segs - 1)) * 0.78;
+      const side = i % 2 === 0 ? startSide : -startSide;
+      const x = clampX(0.5 + side * (0.28 + rand() * 0.12));
+      pts.push({ x, y: clampY(y) });
+    }
+    pts.push({ x: 0.5, y: 0.95 });
+  } else if (style === 5) {
+    // 6. Vòng cung đôi (2 túi lớn trái-phải hoặc cùng phía có khấc giữa)
+    const dir = rand() < 0.5 ? -1 : 1;
+    const xOut = clampX(0.5 + dir * (0.35 + rand() * 0.05));
+    const xIn = clampX(0.5 - dir * (0.14 + rand() * 0.14));
+    const midY = 0.44 + rand() * 0.12;
+    pts.push({ x: xOut, y: 0.11 });
+    pts.push({ x: xOut, y: clampY(midY - 0.12) });
+    pts.push({ x: xIn, y: clampY(midY) });
+    pts.push({ x: xOut, y: clampY(midY + 0.12) });
+    pts.push({ x: xOut, y: 0.87 });
+    pts.push({ x: 0.5, y: 0.94 });
+  } else if (style === 6) {
+    // 7. Sóng tam giác lệch tâm
+    const count = turns + 2;
+    const bias = (rand() - 0.5) * 0.16;
+    let side = rand() < 0.5 ? -1 : 1;
+    for (let i = 1; i <= count; i++) {
+      const y = 0.09 + (i / (count + 1)) * 0.82;
+      const x = clampX(0.5 + bias + side * (0.22 + rand() * 0.14));
+      pts.push({ x, y: clampY(y) });
+      side = -side;
     }
     pts.push({ x: 0.5, y: 0.95 });
   } else {
-    // Kiểu 4: Bậc thang gấp khúc (tạo nhiều túi xen kẽ trái/phải)
-    const steps = 3 + Math.floor(difficulty * 3);
-    let side = rand() < 0.5 ? -1 : 1;
-    let curY = 0.10;
-    const stepY = 0.80 / steps;
-    for (let i = 0; i < steps; i++) {
-      const targetX = side < 0 ? 0.12 + rand() * 0.16 : 0.72 + rand() * 0.16;
-      pts.push({ x: targetX, y: curY });
-      curY += stepY * (0.45 + rand() * 0.2);
-      pts.push({ x: targetX, y: Math.min(0.91, curY) });
-      curY += stepY * 0.35;
-      side = -side;
+    // 8. Răng lược sâu (Comb)
+    const teeth = Math.max(2, turns);
+    const dir = rand() < 0.5 ? -1 : 1;
+    const xEdge = clampX(0.5 + dir * (0.36 + rand() * 0.04));
+    const xBack = clampX(0.5 - dir * (0.20 + rand() * 0.16));
+    for (let i = 0; i < teeth; i++) {
+      const yA = 0.09 + (i / teeth) * 0.80;
+      const yB = 0.09 + ((i + 0.48) / teeth) * 0.80;
+      pts.push({ x: xEdge, y: clampY(yA) });
+      pts.push({ x: xBack, y: clampY(yB) });
     }
-    pts.push({ x: 0.5, y: 0.94 });
+    pts.push({ x: 0.5, y: 0.95 });
   }
 
   pts.push({ x: 0.5, y: 1.0 });
   return pts;
 }
 
-function generateLevel(id) {
-  const rand = mulberry32(id * 2654435761 ^ 0x9e3779b9);
-  const hintPath = generateValidPath(id, rand);
-
-  // Đa giác miền BÊN TRÁI dùng để gán đúng loài (trái = cừu, phải = sói)
-  const leftPoly = [
-    ...hintPath,
-    { x: 0.5, y: 1.2 },
-    { x: -0.2, y: 1.2 },
-    { x: -0.2, y: -0.2 },
-    { x: 0.5, y: -0.2 },
-  ];
-
-  // Số lượng động vật tăng dần từ 7 con -> 14 con
-  const totalTarget =
-    id <= 30 ? 7 + (id % 2)
-    : id <= 70 ? 8 + (id % 3)
-    : id <= 120 ? 10 + (id % 3)
-    : id <= 165 ? 11 + (id % 3)
-    : 12 + (id % 3);
-
-  const targetSheep = Math.ceil(totalTarget / 2);
-  const targetWolf = Math.floor(totalTarget / 2);
-
-  const sheepCandidates = [];
-  const wolfCandidates = [];
-
-  // Rải lưới ứng viên rộng khắp sân rồi xáo trộn
-  for (let gx = 0.14; gx <= 0.86; gx += 0.06) {
-    for (let gy = 0.14; gy <= 0.86; gy += 0.06) {
-      const x = gx + (rand() - 0.5) * 0.025;
-      const y = gy + (rand() - 0.5) * 0.025;
-      if (minDistToPath(x, y, hintPath) < 0.072) continue;
-
-      const isLeft = pointInPolyNorm(x, y, leftPoly);
-      // Ưu tiên điểm "hack não" (cừu nằm nửa phải sân hoặc sói nằm nửa trái sân)
-      const cleverScore = isLeft ? x : 1 - x;
-      const item = { x: Number(x.toFixed(3)), y: Number(y.toFixed(3)), score: cleverScore + rand() * 0.35 };
-      if (isLeft) sheepCandidates.push(item);
-      else wolfCandidates.push(item);
-    }
-  }
-
-  sheepCandidates.sort((a, b) => b.score - a.score);
-  wolfCandidates.sort((a, b) => b.score - a.score);
-
-  const animals = [];
-  const minAnimalGap = 0.148;
-
-  const tryPlace = (pool, type, maxCount) => {
-    let placed = 0;
-    for (const c of pool) {
-      if (placed >= maxCount) break;
-      let ok = true;
-      for (const a of animals) {
-        if (Math.hypot(a.x - c.x, a.y - c.y) < minAnimalGap) {
-          ok = false;
-          break;
-        }
-      }
-      if (ok) {
-        animals.push({ type, x: c.x, y: c.y });
-        placed++;
-      }
-    }
-  };
-
-  tryPlace(sheepCandidates, 'sheep', targetSheep);
-  tryPlace(wolfCandidates, 'wolf', targetWolf);
-
-  const regionName = REGION_NAMES[Math.floor((id - 11) / 12) % REGION_NAMES.length];
-  const countdown = totalTarget >= 12 ? 6 : 5;
-
-  return {
-    id,
-    name: `${regionName} ${((id - 11) % 12) + 1}`,
-    countdown,
-    animals,
-    hintPath,
-  };
+function makeLayoutSignature(animals) {
+  return animals
+    .map((a) => `${a.type[0]}${Math.round(a.x * 12)}_${Math.round(a.y * 12)}`)
+    .sort()
+    .join('|');
 }
 
-export const LEVELS = [
-  ...HANDCRAFTED_LEVELS,
-  ...Array.from({ length: 199 - HANDCRAFTED_LEVELS.length }, (_, i) =>
-    generateLevel(HANDCRAFTED_LEVELS.length + 1 + i)
-  ),
-];
+function buildAllLevels() {
+  const levels = [...HANDCRAFTED_LEVELS];
+  const usedSignatures = new Set(levels.map((l) => makeLayoutSignature(l.animals)));
+
+  for (let id = HANDCRAFTED_LEVELS.length + 1; id <= 199; id++) {
+    const cfg = getTierConfig(id);
+    let chosen = null;
+
+    // Thử tối đa 25 biến thể cho mỗi màn để đảm bảo ĐỦ độ khó và 100% KHÔNG trùng màn trước
+    for (let attempt = 0; attempt < 25; attempt++) {
+      const seed = ((id * 2654435761) ^ (attempt * 2246822519) ^ 0x9e3779b9) >>> 0;
+      const rand = mulberry32(seed);
+      const style = (id + attempt * 3) % 8;
+      const hintPath = generateValidPath(style, cfg.turns, rand);
+
+      const leftPoly = [
+        ...hintPath,
+        { x: 0.5, y: 1.2 },
+        { x: -0.2, y: 1.2 },
+        { x: -0.2, y: -0.2 },
+        { x: 0.5, y: -0.2 },
+      ];
+
+      const sheepPool = [];
+      const wolfPool = [];
+      const gridStep = cfg.targetTotal >= 13 ? 0.048 : 0.055;
+
+      for (let gx = 0.12; gx <= 0.88; gx += gridStep) {
+        for (let gy = 0.12; gy <= 0.88; gy += gridStep) {
+          const x = gx + (rand() - 0.5) * 0.022;
+          const y = gy + (rand() - 0.5) * 0.022;
+          if (x < 0.11 || x > 0.89 || y < 0.11 || y > 0.89) continue;
+          if (minDistToPath(x, y, hintPath) < cfg.pathPad) continue;
+
+          const isLeft = pointInPolyNorm(x, y, leftPoly);
+          // Độ khó càng cao càng ưu tiên đặt Cừu ở nửa phải & Sói ở nửa trái (hack não hơn!)
+          const invertScore = isLeft ? x : 1 - x;
+          const score = invertScore * cfg.swapBias + rand() * 0.55;
+          const item = { x: Number(x.toFixed(3)), y: Number(y.toFixed(3)), score };
+          if (isLeft) sheepPool.push(item);
+          else wolfPool.push(item);
+        }
+      }
+
+      sheepPool.sort((a, b) => b.score - a.score);
+      wolfPool.sort((a, b) => b.score - a.score);
+
+      const targetSheep = Math.ceil(cfg.targetTotal / 2);
+      const targetWolf = Math.floor(cfg.targetTotal / 2);
+      const animals = [];
+
+      const tryPlace = (pool, type, maxCount) => {
+        let count = 0;
+        for (const c of pool) {
+          if (count >= maxCount) break;
+          let ok = true;
+          for (const a of animals) {
+            if (Math.hypot(a.x - c.x, a.y - c.y) < cfg.minGap) {
+              ok = false;
+              break;
+            }
+          }
+          if (ok) {
+            animals.push({ type, x: c.x, y: c.y });
+            count++;
+          }
+        }
+        return count;
+      };
+
+      const sCount = tryPlace(sheepPool, 'sheep', targetSheep);
+      const wCount = tryPlace(wolfPool, 'wolf', targetWolf);
+
+      const sig = makeLayoutSignature(animals);
+      const meetsCount = sCount >= targetSheep - 1 && wCount >= targetWolf - 1 && sCount >= 3 && wCount >= 3;
+
+      if (meetsCount && !usedSignatures.has(sig)) {
+        usedSignatures.add(sig);
+        const regionName = REGION_NAMES[Math.floor((id - 11) / 12) % REGION_NAMES.length];
+        chosen = {
+          id,
+          name: `${regionName} ${((id - 11) % 12) + 1}`,
+          countdown: cfg.countdown,
+          animals,
+          hintPath,
+        };
+        break;
+      }
+    }
+
+    // Fallback an toàn nếu cực hiếm gặp
+    if (!chosen) {
+      const rand = mulberry32((id * 1597334677) >>> 0);
+      const hintPath = generateValidPath(0, cfg.turns, rand);
+      const leftPoly = [...hintPath, { x: 0.5, y: 1.2 }, { x: -0.2, y: 1.2 }, { x: -0.2, y: -0.2 }, { x: 0.5, y: -0.2 }];
+      const animals = [];
+      for (let gx = 0.14; gx <= 0.86; gx += 0.16) {
+        for (let gy = 0.16; gy <= 0.84; gy += 0.18) {
+          if (animals.length >= cfg.targetTotal) break;
+          if (minDistToPath(gx, gy, hintPath) < 0.055) continue;
+          const type = pointInPolyNorm(gx, gy, leftPoly) ? 'sheep' : 'wolf';
+          animals.push({ type, x: Number(gx.toFixed(3)), y: Number(gy.toFixed(3)) });
+        }
+      }
+      const regionName = REGION_NAMES[Math.floor((id - 11) / 12) % REGION_NAMES.length];
+      chosen = {
+        id,
+        name: `${regionName} ${((id - 11) % 12) + 1}`,
+        countdown: cfg.countdown,
+        animals,
+        hintPath,
+      };
+    }
+
+    levels.push(chosen);
+  }
+
+  return levels;
+}
+
+export const LEVELS = buildAllLevels();

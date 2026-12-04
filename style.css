@@ -83,11 +83,19 @@ html, body {
   max-width: 650px;
   margin: 0 auto;
   padding:
-    calc(12px + env(safe-area-inset-top))
+    calc(14px + env(safe-area-inset-top))
     calc(14px + env(safe-area-inset-right))
-    calc(14px + env(safe-area-inset-bottom))
+    calc(16px + env(safe-area-inset-bottom))
     calc(14px + env(safe-area-inset-left));
   gap: 10px;
+}
+
+/* Đảm bảo hạ Top HUD xuống an toàn khỏi tai thỏ / Dynamic Island trên mọi đời iPhone */
+@media (max-width: 768px), (pointer: coarse) {
+  #app {
+    padding-top: max(62px, calc(env(safe-area-inset-top) + 22px));
+    padding-bottom: max(26px, calc(env(safe-area-inset-bottom) + 14px));
+  }
 }
 
 /* SVG sizes */
@@ -346,10 +354,8 @@ html, body {
 
 .canvas-frame {
   position: relative;
-  height: 100%;
-  max-height: min(640px, 78vh);
+  width: min(100%, 620px, 68vh);
   aspect-ratio: 1 / 1;
-  max-width: calc(100vw - 24px);
   border-radius: 22px;
   overflow: hidden;
   box-shadow:
@@ -833,12 +839,55 @@ html, body {
 
 @media (max-width: 480px) {
   #app {
-    padding: 8px 10px 10px;
+    padding-left: calc(10px + env(safe-area-inset-left));
+    padding-right: calc(10px + env(safe-area-inset-right));
+    gap: 8px;
+  }
+  .hud-top-row {
+    gap: 5px;
+  }
+  .hud-level-btn {
+    padding: 3px 7px 3px 4px;
     gap: 6px;
+    min-width: 0;
+  }
+  .level-num {
+    width: 26px;
+    height: 26px;
+    font-size: 0.82rem;
+    flex-shrink: 0;
   }
   .level-name {
-    max-width: 82px;
-    font-size: 0.78rem;
+    max-width: 68px;
+    font-size: 0.74rem;
+  }
+  .level-sub {
+    font-size: 0.62rem;
+  }
+  .hud-versus {
+    padding: 3px 7px;
+    gap: 4px;
+  }
+  .animal-svg {
+    width: 17px;
+    height: 17px;
+  }
+  .team-pill {
+    font-size: 0.8rem;
+    gap: 3px;
+  }
+  .vs-tag {
+    font-size: 0.58rem;
+    padding: 2px 5px;
+  }
+  .hud-progress-chip {
+    padding: 4px 8px;
+    font-size: 0.74rem;
+    gap: 3px;
+  }
+  .hud-circle-btn {
+    width: 32px;
+    height: 32px;
   }
   .dock-btn {
     padding: 8px 6px;

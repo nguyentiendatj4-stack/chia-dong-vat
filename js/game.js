@@ -30,8 +30,7 @@ class AnimalDivideGame {
 
     this.resultOverlay = document.getElementById('result-overlay');
     this.resultRibbon = document.getElementById('result-ribbon');
-    this.resultWinEmblem = document.getElementById('result-win-emblem');
-    this.resultLoseEmblem = document.getElementById('result-lose-emblem');
+    this.resultArtImg = document.getElementById('result-art-img');
     this.resultTitle = document.getElementById('result-title');
     this.resultDesc = document.getElementById('result-desc');
     this.btnModalRetry = document.getElementById('btn-modal-retry');
@@ -596,9 +595,9 @@ class AnimalDivideGame {
     this.saveProgress();
 
     this.resultRibbon.textContent = 'CHIẾN THẮNG';
-    this.resultRibbon.classList.remove('lose');
-    this.resultWinEmblem.classList.remove('hidden');
-    this.resultLoseEmblem.classList.add('hidden');
+    this.resultRibbon.classList.remove('lose', 'warn');
+    this.resultArtImg.src = 'icons/result-win.svg';
+    this.resultArtImg.alt = 'Chiến thắng qua màn';
 
     this.resultTitle.textContent = `Qua Màn ${level.id}!`;
     const isLast = this.currentLevelIdx === LEVELS.length - 1;
@@ -620,20 +619,28 @@ class AnimalDivideGame {
     this.countdownRing.classList.add('hidden');
     sound.playLose();
 
-    this.resultRibbon.textContent = 'THỬ LẠI NHÉ';
-    this.resultRibbon.classList.add('lose');
-    this.resultWinEmblem.classList.add('hidden');
-    this.resultLoseEmblem.classList.remove('hidden');
-
+    this.resultRibbon.classList.remove('lose', 'warn');
     if (reason === 'wrong_side') {
+      this.resultRibbon.textContent = 'ĐỔI NGƯỢC RỒI';
+      this.resultRibbon.classList.add('warn');
+      this.resultArtImg.src = 'icons/result-wrong-side.svg';
+      this.resultArtImg.alt = 'Chia nhầm chuồng';
       this.resultTitle.textContent = 'Ngược chuồng rồi!';
-      this.resultDesc.textContent = 'Bạn đã tách riêng 2 loài, nhưng nhớ đưa Cừu sang bên Trái và Sói sang bên Phải nhé!';
+      this.resultDesc.textContent = 'Nhớ đưa Cừu sang bên Trái và Sói sang bên Phải nhé!';
     } else if (reason === 'eaten') {
+      this.resultRibbon.textContent = 'THỬ LẠI NHÉ';
+      this.resultRibbon.classList.add('lose');
+      this.resultArtImg.src = 'icons/result-eaten.svg';
+      this.resultArtImg.alt = 'Sói đã ăn mất cừu';
       this.resultTitle.textContent = 'Cừu bị ăn mất rồi!';
-      this.resultDesc.textContent = 'Vẫn còn Sói ở cùng phía với Cừu. Hãy vẽ lại đường dây khéo léo hơn!';
+      this.resultDesc.textContent = 'Vẫn còn Sói ở cùng phía với Cừu. Hãy vẽ lại khéo hơn nhé!';
     } else {
+      this.resultRibbon.textContent = 'THỬ LẠI NHÉ';
+      this.resultRibbon.classList.add('lose');
+      this.resultArtImg.src = 'icons/result-wrong-side.svg';
+      this.resultArtImg.alt = 'Chưa tách đúng chuồng';
       this.resultTitle.textContent = 'Chưa tách đúng chuồng!';
-      this.resultDesc.textContent = 'Hãy đảm bảo toàn bộ Cừu ở bên Trái và toàn bộ Sói ở bên Phải.';
+      this.resultDesc.textContent = 'Đảm bảo toàn bộ Cừu ở bên Trái và toàn bộ Sói ở bên Phải.';
     }
     this.btnModalNext.classList.add('hidden');
     this.resultOverlay.classList.remove('hidden');

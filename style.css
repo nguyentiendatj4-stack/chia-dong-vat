@@ -655,15 +655,46 @@ html, body {
   100% { transform: scale(1) rotate(0); }
 }
 
-.result-emblem {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 10px;
+.result-card {
+  padding: 16px 18px 16px;
 }
 
-.result-emblem svg {
-  width: 58px;
-  height: 58px;
+.result-card .modal-badge {
+  margin-bottom: 8px;
+}
+
+.result-art-wrap {
+  width: 100%;
+  margin: 0 auto 10px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2.5px solid #e2e8f0;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+  background: #f8fafc;
+}
+
+.result-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 128px;
+  object-fit: cover;
+}
+
+.result-card h2 {
+  font-size: 1.28rem;
+  margin-bottom: 4px;
+}
+
+.result-card p {
+  font-size: 0.84rem;
+  margin-bottom: 13px;
+  line-height: 1.38;
+}
+
+.modal-badge.warn {
+  background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+  box-shadow: 0 3px 0 #9a3412;
 }
 
 .modal-card h2 {

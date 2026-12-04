@@ -117,21 +117,11 @@
 
         <!-- Overlay Kết quả Thắng / Thua -->
         <div id="result-overlay" class="overlay hidden">
-          <div class="modal-card">
+          <div class="modal-card result-card">
             <div class="modal-badge" id="result-ribbon">CHIẾN THẮNG</div>
 
-            <div id="result-win-emblem" class="result-emblem">
-              <svg viewBox="0 0 64 64" fill="none">
-                <circle cx="32" cy="32" r="28" fill="#dcfce7" stroke="#22c55e" stroke-width="4"/>
-                <path d="M20 33.5L28 41.5L45 23.5" stroke="#16a34a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-
-            <div id="result-lose-emblem" class="result-emblem hidden">
-              <svg viewBox="0 0 64 64" fill="none">
-                <circle cx="32" cy="32" r="28" fill="#fee2e2" stroke="#ef4444" stroke-width="4"/>
-                <path d="M23 23L41 41M41 23L23 41" stroke="#dc2626" stroke-width="5.5" stroke-linecap="round"/>
-              </svg>
+            <div class="result-art-wrap">
+              <img id="result-art-img" class="result-art" src="icons/result-win.svg" alt="Kết quả" />
             </div>
 
             <h2 id="result-title">Qua Màn 1!</h2>

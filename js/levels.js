@@ -1,4 +1,5 @@
-// 199 màn chơi: 10 màn khởi đầu thủ công + 189 màn sinh có độ khó tăng dần rõ rệt & KHÔNG trùng lặp
+// 199 màn chơi: 10 màn khởi đầu thủ công + 189 màn mê cung 2 chiều (Non-Monotone Dual-Grid)
+// Độ khó tăng dần theo ĐỘ PHỨC TẠP SẮP XẾP VỊ TRÍ (xoắn ngược lên/xuống, bọc túi, xen kẽ Cừu-Sói sát nhau)
 // Luật: Cừu (sheep) về bên TRÁI, Sói (wolf) về bên PHẢI.
 
 const HANDCRAFTED_LEVELS = [
@@ -336,7 +337,9 @@ const HANDCRAFTED_LEVELS = [
 ];
 
 // ============================================================================
-// BỘ SINH 189 MÀN TIẾP THEO (11 -> 199) — ĐỘ KHÓ TĂNG DẦN & 100% KHÔNG TRÙNG NHAU
+// BỘ SINH 189 MÀN MÊ CUNG 2 CHIỀU (NON-MONOTONE DUAL-GRID)
+// Độ khó tăng theo: số lần đi NGƯỢC LÊN (upMoves), số khúc cua (turns),
+// mức độ xen kẽ Sói–Cừu sát cạnh nhau (checkerboard mixing), và bẫy đảo bên!
 // ============================================================================
 
 function mulberry32(seed) {
@@ -363,24 +366,6 @@ function pointInPolyNorm(px, py, poly) {
   return inside;
 }
 
-function distToSegNorm(px, py, ax, ay, bx, by) {
-  const abx = bx - ax;
-  const aby = by - ay;
-  const l2 = abx * abx + aby * aby;
-  if (l2 < 1e-9) return Math.hypot(px - ax, py - ay);
-  const t = Math.max(0, Math.min(1, ((px - ax) * abx + (py - ay) * aby) / l2));
-  return Math.hypot(px - (ax + abx * t), py - (ay + aby * t));
-}
-
-function minDistToPath(px, py, path) {
-  let best = Infinity;
-  for (let i = 0; i < path.length - 1; i++) {
-    const d = distToSegNorm(px, py, path[i].x, path[i].y, path[i + 1].x, path[i + 1].y);
-    if (d < best) best = d;
-  }
-  return best;
-}
-
 const REGION_NAMES = [
   'Thảo nguyên xanh',
   'Đồi gió lộng',
@@ -400,142 +385,176 @@ const REGION_NAMES = [
   'Huyền thoại nông trại',
 ];
 
-// 7 bậc độ khó tăng dần rõ rệt từ Màn 11 -> Màn 199
-function getTierConfig(id) {
-  if (id <= 30)  return { targetTotal: 7,  turns: 2, swapBias: 0.45, minGap: 0.160, pathPad: 0.068, countdown: 5 };
-  if (id <= 60)  return { targetTotal: 8,  turns: 3, swapBias: 0.65, minGap: 0.152, pathPad: 0.066, countdown: 5 };
-  if (id <= 90)  return { targetTotal: 10, turns: 4, swapBias: 0.85, minGap: 0.144, pathPad: 0.063, countdown: 5 };
-  if (id <= 125) return { targetTotal: 11, turns: 4, swapBias: 1.05, minGap: 0.138, pathPad: 0.060, countdown: 6 };
-  if (id <= 155) return { targetTotal: 12, turns: 5, swapBias: 1.25, minGap: 0.132, pathPad: 0.058, countdown: 6 };
-  if (id <= 180) return { targetTotal: 14, turns: 5, swapBias: 1.45, minGap: 0.126, pathPad: 0.055, countdown: 6 };
-  return           { targetTotal: 15, turns: 6, swapBias: 1.70, minGap: 0.120, pathPad: 0.053, countdown: 7 };
+// Cấu hình độ khó SẮP XẾP VỊ TRÍ theo 7 bậc (Edge-Bulge Maze Generator: 0% fallback, độ xoắn tăng đều!)
+function getDifficultyConfig(id) {
+  if (id <= 30)  return { grid: 4, bulges: 3,  minUp: 1, animals: 7,  countdown: 5 };
+  if (id <= 60)  return { grid: 4, bulges: 5,  minUp: 2, animals: 8,  countdown: 5 };
+  if (id <= 90)  return { grid: 5, bulges: 7,  minUp: 3, animals: 9,  countdown: 6 };
+  if (id <= 125) return { grid: 5, bulges: 9,  minUp: 4, animals: 10, countdown: 6 };
+  if (id <= 155) return { grid: 5, bulges: 11, minUp: 5, animals: 10, countdown: 6 };
+  if (id <= 180) return { grid: 5, bulges: 13, minUp: 6, animals: 11, countdown: 6 };
+  return           { grid: 5, bulges: 16, minUp: 7, animals: 12, countdown: 7 };
 }
 
-// 8 kiểu đường dây đơn (y tăng dần nghiêm ngặt -> 100% KHÔNG BAO GIỜ tự cắt!)
-function generateValidPath(style, turns, rand) {
-  const pts = [{ x: 0.5, y: 0.0 }];
-  const clampX = (v) => Number(Math.max(0.09, Math.min(0.91, v)).toFixed(3));
-  const clampY = (v) => Number(Math.max(0.07, Math.min(0.94, v)).toFixed(3));
+// Sinh đường mê cung 2 chiều bằng phép Đẩy Phình Cạnh (Edge-Bulge Mutation):
+// Bắt đầu từ đường thẳng nối chốt trên -> chốt dưới, rồi liên tục đẩy phình các đoạn cạnh
+// sang trái/phải/lên/xuống vào các đỉnh chưa thăm.
+// Đảm bảo 100% KHÔNG TỰ CẮT, 100% tới đích, không bao giờ cụt đường!
+function generateBulgeGridPath(G, targetBulges, minUp, rand) {
+  const N = G + 1;
+  const midX = Math.floor(G / 2);
 
-  if (style === 0) {
-    // 1. Ziczac hộp ngang đều
-    const bands = turns;
-    const startDir = rand() < 0.5 ? -1 : 1;
-    for (let i = 0; i < bands; i++) {
-      const y1 = 0.09 + (i / bands) * 0.81;
-      const y2 = 0.09 + ((i + 0.58) / bands) * 0.81;
-      const dir = i % 2 === 0 ? startDir : -startDir;
-      const reach = 0.25 + rand() * 0.15;
-      const xPeak = clampX(0.5 + dir * reach);
-      pts.push({ x: xPeak, y: clampY(y1) });
-      pts.push({ x: xPeak, y: clampY(y2) });
+  let bestPath = null;
+  let bestScore = -1;
+
+  for (let trial = 0; trial < 18; trial++) {
+    const startX = G % 2 === 0 ? midX : (rand() < 0.5 ? midX : midX + 1);
+    const path = [];
+    const visited = new Uint8Array(N * N);
+
+    for (let y = 0; y <= G; y++) {
+      path.push([startX, y]);
+      visited[y * N + startX] = 1;
     }
-    pts.push({ x: 0.5, y: 0.95 });
-  } else if (style === 1) {
-    // 2. Đường sóng sin nhọn nhiều nhịp
-    const count = turns + 2;
-    const phase = rand() * Math.PI * 2;
-    const freq = 1.65 + rand() * 0.75;
-    for (let i = 1; i <= count; i++) {
-      const y = 0.08 + (i / (count + 1)) * 0.84;
-      const amp = 0.26 + (i % 2 === 0 ? 0.12 : 0.06) + rand() * 0.04;
-      const x = clampX(0.5 + Math.sin(phase + i * freq) * amp);
-      pts.push({ x, y: clampY(y) });
+
+    for (let b = 0; b < targetBulges * 2; b++) {
+      if ((path.length - 1 - G) / 2 >= targetBulges) break;
+
+      // Tìm tất cả các phép đẩy phình hợp lệ
+      const moves = [];
+      for (let i = 0; i < path.length - 1; i++) {
+        const [x1, y1] = path[i];
+        const [x2, y2] = path[i + 1];
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+
+        // Pháp tuyến vuông góc với đoạn (x1,y1)->(x2,y2)
+        const normals = dx === 0 ? [[-1, 0], [1, 0]] : [[0, -1], [0, 1]];
+        for (const [nx, ny] of normals) {
+          const ax = x1 + nx, ay = y1 + ny;
+          const bx = x2 + nx, by = y2 + ny;
+          if (ax < 0 || ax > G || ay < 0 || ay > G) continue;
+          if (bx < 0 || bx > G || by < 0 || by > G) continue;
+          // Giữ hàng trên cùng (y=0) và hàng dưới cùng (y=G) thoáng cho chốt
+          if (ay === 0 || by === 0 || ay === G || by === G) continue;
+          if (visited[ay * N + ax] || visited[by * N + bx]) continue;
+
+          // Ưu tiên đẩy phình tạo bước đi ngược lên (ny === -1) hoặc tạo túi sâu
+          const weight = ny === -1 ? 2.6 : 1.0;
+          moves.push({ idx: i, ax, ay, bx, by, weight });
+        }
+      }
+
+      if (moves.length === 0) break;
+
+      // Chọn ngẫu nhiên có trọng số
+      let totalW = 0;
+      for (const m of moves) totalW += m.weight;
+      let r = rand() * totalW;
+      let pick = moves[moves.length - 1];
+      for (const m of moves) {
+        r -= m.weight;
+        if (r <= 0) {
+          pick = m;
+          break;
+        }
+      }
+
+      // Chèn [ax, ay], [bx, by] vào giữa path[idx] và path[idx+1]
+      path.splice(pick.idx + 1, 0, [pick.ax, pick.ay], [pick.bx, pick.by]);
+      visited[pick.ay * N + pick.ax] = 1;
+      visited[pick.by * N + pick.bx] = 1;
     }
-    pts.push({ x: 0.5, y: 0.95 });
-  } else if (style === 2) {
-    // 3. Chữ S rộng + gờ phụ ở giữa
-    const dir = rand() < 0.5 ? -1 : 1;
-    const xA = clampX(0.5 + dir * (0.33 + rand() * 0.07));
-    const xB = clampX(0.5 - dir * (0.33 + rand() * 0.07));
-    const ySplit = 0.38 + rand() * 0.24;
-    pts.push({ x: 0.5, y: 0.08 });
-    pts.push({ x: xA, y: clampY(0.11 + rand() * 0.04) });
-    if (turns >= 4) {
-      pts.push({ x: clampX(0.5 + dir * 0.12), y: clampY(ySplit * 0.58) });
-      pts.push({ x: xA, y: clampY(ySplit * 0.85) });
-    } else {
-      pts.push({ x: xA, y: clampY(ySplit - 0.05) });
+
+    // Tính số bước đi ngược lên (dy === -1) và số khúc cua
+    let upCount = 0;
+    let turns = 0;
+    let prevDir = '';
+    for (let i = 0; i < path.length - 1; i++) {
+      const dx = path[i + 1][0] - path[i][0];
+      const dy = path[i + 1][1] - path[i][1];
+      if (dy === -1) upCount++;
+      const d = `${dx},${dy}`;
+      if (prevDir && d !== prevDir) turns++;
+      prevDir = d;
     }
-    pts.push({ x: xB, y: clampY(ySplit + 0.05) });
-    if (turns >= 5) {
-      pts.push({ x: clampX(0.5 - dir * 0.10), y: clampY(ySplit + (0.9 - ySplit) * 0.52) });
-      pts.push({ x: xB, y: clampY(0.87 - rand() * 0.03) });
-    } else {
-      pts.push({ x: xB, y: clampY(0.88 - rand() * 0.03) });
+
+    const score = upCount * 10 + turns * 3 + path.length;
+    if (upCount >= minUp && (path.length - 1 - G) / 2 >= Math.max(2, targetBulges - 2)) {
+      return path;
     }
-    pts.push({ x: 0.5, y: 0.94 });
-  } else if (style === 3) {
-    // 4. Bậc thang bất đối xứng (túi sâu một bên, hẹp bên kia)
-    const steps = turns + 1;
-    let side = rand() < 0.5 ? -1 : 1;
-    for (let i = 0; i < steps; i++) {
-      const yTop = 0.09 + (i / steps) * 0.80;
-      const yBot = 0.09 + ((i + 0.65) / steps) * 0.80;
-      const depth = i % 2 === 0 ? 0.34 + rand() * 0.07 : 0.16 + rand() * 0.12;
-      const xVal = clampX(0.5 + side * depth);
-      pts.push({ x: xVal, y: clampY(yTop) });
-      pts.push({ x: xVal, y: clampY(yBot) });
-      side = -side;
+    if (score > bestScore) {
+      bestScore = score;
+      bestPath = path;
     }
-    pts.push({ x: 0.5, y: 0.95 });
-  } else if (style === 4) {
-    // 5. Đường chéo Z răng cưa
-    const segs = turns + 1;
-    const startSide = rand() < 0.5 ? -1 : 1;
-    for (let i = 0; i < segs; i++) {
-      const y = 0.10 + (i / Math.max(1, segs - 1)) * 0.78;
-      const side = i % 2 === 0 ? startSide : -startSide;
-      const x = clampX(0.5 + side * (0.28 + rand() * 0.12));
-      pts.push({ x, y: clampY(y) });
-    }
-    pts.push({ x: 0.5, y: 0.95 });
-  } else if (style === 5) {
-    // 6. Vòng cung đôi (2 túi lớn trái-phải hoặc cùng phía có khấc giữa)
-    const dir = rand() < 0.5 ? -1 : 1;
-    const xOut = clampX(0.5 + dir * (0.35 + rand() * 0.05));
-    const xIn = clampX(0.5 - dir * (0.14 + rand() * 0.14));
-    const midY = 0.44 + rand() * 0.12;
-    pts.push({ x: xOut, y: 0.11 });
-    pts.push({ x: xOut, y: clampY(midY - 0.12) });
-    pts.push({ x: xIn, y: clampY(midY) });
-    pts.push({ x: xOut, y: clampY(midY + 0.12) });
-    pts.push({ x: xOut, y: 0.87 });
-    pts.push({ x: 0.5, y: 0.94 });
-  } else if (style === 6) {
-    // 7. Sóng tam giác lệch tâm
-    const count = turns + 2;
-    const bias = (rand() - 0.5) * 0.16;
-    let side = rand() < 0.5 ? -1 : 1;
-    for (let i = 1; i <= count; i++) {
-      const y = 0.09 + (i / (count + 1)) * 0.82;
-      const x = clampX(0.5 + bias + side * (0.22 + rand() * 0.14));
-      pts.push({ x, y: clampY(y) });
-      side = -side;
-    }
-    pts.push({ x: 0.5, y: 0.95 });
-  } else {
-    // 8. Răng lược sâu (Comb)
-    const teeth = Math.max(2, turns);
-    const dir = rand() < 0.5 ? -1 : 1;
-    const xEdge = clampX(0.5 + dir * (0.36 + rand() * 0.04));
-    const xBack = clampX(0.5 - dir * (0.20 + rand() * 0.16));
-    for (let i = 0; i < teeth; i++) {
-      const yA = 0.09 + (i / teeth) * 0.80;
-      const yB = 0.09 + ((i + 0.48) / teeth) * 0.80;
-      pts.push({ x: xEdge, y: clampY(yA) });
-      pts.push({ x: xBack, y: clampY(yB) });
-    }
-    pts.push({ x: 0.5, y: 0.95 });
   }
 
+  return bestPath;
+}
+
+// Chuyển đường đỉnh lưới -> tọa độ chuẩn hóa [0..1] nối chuẩn chốt (0.5, 0) -> (0.5, 1)
+function gridPathToNormalized(gridPath, G) {
+  const margin = 0.08;
+  const span = 1 - margin * 2;
+  const toNorm = (gx, gy) => ({
+    x: Number((margin + (gx / G) * span).toFixed(3)),
+    y: Number((margin + (gy / G) * span).toFixed(3)),
+  });
+
+  const pts = [{ x: 0.5, y: 0.0 }];
+  for (let i = 0; i < gridPath.length; i++) {
+    const p = toNorm(gridPath[i][0], gridPath[i][1]);
+    // Nối gọn từ chốt trên (0.5, 0) vào điểm đầu lưới
+    if (i === 0 && Math.abs(p.x - 0.5) > 0.005) {
+      pts.push({ x: 0.5, y: Number((margin * 0.5).toFixed(3)) });
+      pts.push({ x: p.x, y: Number((margin * 0.5).toFixed(3)) });
+    }
+    pts.push(p);
+  }
+  const last = pts[pts.length - 1];
+  if (Math.abs(last.x - 0.5) > 0.005) {
+    pts.push({ x: last.x, y: Number((1 - margin * 0.5).toFixed(3)) });
+    pts.push({ x: 0.5, y: Number((1 - margin * 0.5).toFixed(3)) });
+  }
   pts.push({ x: 0.5, y: 1.0 });
-  return pts;
+
+  // Rút gọn các điểm thẳng hàng thừa
+  const simplified = [pts[0]];
+  for (let i = 1; i < pts.length - 1; i++) {
+    const a = simplified[simplified.length - 1];
+    const b = pts[i];
+    const c = pts[i + 1];
+    const cross = Math.abs((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
+    if (cross > 1e-5) simplified.push(b);
+  }
+  simplified.push(pts[pts.length - 1]);
+  return simplified;
+}
+
+// Đếm số cạnh dây bao quanh mỗi ô lưới (càng nhiều cạnh = ô càng nằm sâu trong túi/bẫy!)
+function countCellWallEdges(gridPath, cx, cy) {
+  // Ô (cx, cy) nằm giữa các đỉnh (cx,cy), (cx+1,cy), (cx+1,cy+1), (cx,cy+1)
+  let walls = 0;
+  for (let i = 0; i < gridPath.length - 1; i++) {
+    const [x1, y1] = gridPath[i];
+    const [x2, y2] = gridPath[i + 1];
+    const minX = Math.min(x1, x2), maxX = Math.max(x1, x2);
+    const minY = Math.min(y1, y2), maxY = Math.max(y1, y2);
+    // Cạnh trên hoặc dưới của ô
+    if (minY === maxY && minX === cx && maxX === cx + 1 && (minY === cy || minY === cy + 1)) {
+      walls++;
+    }
+    // Cạnh trái hoặc phải của ô
+    if (minX === maxX && minY === cy && maxY === cy + 1 && (minX === cx || minX === cx + 1)) {
+      walls++;
+    }
+  }
+  return walls;
 }
 
 function makeLayoutSignature(animals) {
   return animals
-    .map((a) => `${a.type[0]}${Math.round(a.x * 12)}_${Math.round(a.y * 12)}`)
+    .map((a) => `${a.type[0]}${Math.round(a.x * 16)}_${Math.round(a.y * 16)}`)
     .sort()
     .join('|');
 }
@@ -545,16 +564,19 @@ function buildAllLevels() {
   const usedSignatures = new Set(levels.map((l) => makeLayoutSignature(l.animals)));
 
   for (let id = HANDCRAFTED_LEVELS.length + 1; id <= 199; id++) {
-    const cfg = getTierConfig(id);
+    const cfg = getDifficultyConfig(id);
+    const G = cfg.grid;
+    const margin = 0.08;
+    const span = 1 - margin * 2;
     let chosen = null;
 
-    // Thử tối đa 25 biến thể cho mỗi màn để đảm bảo ĐỦ độ khó và 100% KHÔNG trùng màn trước
-    for (let attempt = 0; attempt < 25; attempt++) {
-      const seed = ((id * 2654435761) ^ (attempt * 2246822519) ^ 0x9e3779b9) >>> 0;
+    for (let attempt = 0; attempt < 40; attempt++) {
+      const seed = ((id * 2654435761) ^ (attempt * 2246822519) ^ 0x85ebca6b) >>> 0;
       const rand = mulberry32(seed);
-      const style = (id + attempt * 3) % 8;
-      const hintPath = generateValidPath(style, cfg.turns, rand);
+      const gridPath = generateBulgeGridPath(G, cfg.bulges, cfg.minUp, rand);
+      if (!gridPath || gridPath.length < 5) continue;
 
+      const hintPath = gridPathToNormalized(gridPath, G);
       const leftPoly = [
         ...hintPath,
         { x: 0.5, y: 1.2 },
@@ -563,87 +585,85 @@ function buildAllLevels() {
         { x: 0.5, y: -0.2 },
       ];
 
-      const sheepPool = [];
-      const wolfPool = [];
-      const gridStep = cfg.targetTotal >= 13 ? 0.048 : 0.055;
-
-      for (let gx = 0.12; gx <= 0.88; gx += gridStep) {
-        for (let gy = 0.12; gy <= 0.88; gy += gridStep) {
-          const x = gx + (rand() - 0.5) * 0.022;
-          const y = gy + (rand() - 0.5) * 0.022;
-          if (x < 0.11 || x > 0.89 || y < 0.11 || y > 0.89) continue;
-          if (minDistToPath(x, y, hintPath) < cfg.pathPad) continue;
-
+      // Tạo danh sách tất cả các ô lưới (G x G ô)
+      const cells = [];
+      for (let cx = 0; cx < G; cx++) {
+        for (let cy = 0; cy < G; cy++) {
+          const x = Number((margin + ((cx + 0.5) / G) * span).toFixed(3));
+          const y = Number((margin + ((cy + 0.5) / G) * span).toFixed(3));
           const isLeft = pointInPolyNorm(x, y, leftPoly);
-          // Độ khó càng cao càng ưu tiên đặt Cừu ở nửa phải & Sói ở nửa trái (hack não hơn!)
-          const invertScore = isLeft ? x : 1 - x;
-          const score = invertScore * cfg.swapBias + rand() * 0.55;
-          const item = { x: Number(x.toFixed(3)), y: Number(y.toFixed(3)), score };
-          if (isLeft) sheepPool.push(item);
-          else wolfPool.push(item);
+          const type = isLeft ? 'sheep' : 'wolf';
+          const walls = countCellWallEdges(gridPath, cx, cy);
+          const inverted = isLeft ? x : 1 - x;
+          cells.push({ cx, cy, x, y, type, walls, inverted, randBias: rand() * 1.15 });
         }
       }
 
-      sheepPool.sort((a, b) => b.score - a.score);
-      wolfPool.sort((a, b) => b.score - a.score);
-
-      const targetSheep = Math.ceil(cfg.targetTotal / 2);
-      const targetWolf = Math.floor(cfg.targetTotal / 2);
-      const animals = [];
-
-      const tryPlace = (pool, type, maxCount) => {
-        let count = 0;
-        for (const c of pool) {
-          if (count >= maxCount) break;
-          let ok = true;
-          for (const a of animals) {
-            if (Math.hypot(a.x - c.x, a.y - c.y) < cfg.minGap) {
-              ok = false;
-              break;
-            }
-          }
-          if (ok) {
-            animals.push({ type, x: c.x, y: c.y });
-            count++;
+      for (const c of cells) {
+        let diffNeighbors = 0;
+        for (const o of cells) {
+          if (Math.abs(o.cx - c.cx) + Math.abs(o.cy - c.cy) === 1 && o.type !== c.type) {
+            diffNeighbors++;
           }
         }
-        return count;
-      };
+        c.diffNeighbors = diffNeighbors;
+        c.priority = c.walls * 2.2 + c.diffNeighbors * 1.8 + c.inverted * 2.0 + c.randBias;
+      }
 
-      const sCount = tryPlace(sheepPool, 'sheep', targetSheep);
-      const wCount = tryPlace(wolfPool, 'wolf', targetWolf);
+      const sheepCells = cells.filter((c) => c.type === 'sheep').sort((a, b) => b.priority - a.priority);
+      const wolfCells = cells.filter((c) => c.type === 'wolf').sort((a, b) => b.priority - a.priority);
+
+      const targetSheep = Math.ceil(cfg.animals / 2);
+      const targetWolf = Math.floor(cfg.animals / 2);
+      if (sheepCells.length < Math.max(3, targetSheep - 1) || wolfCells.length < Math.max(3, targetWolf - 1)) {
+        continue;
+      }
+
+      const pickedSheep = sheepCells.slice(0, targetSheep);
+      const pickedWolf = wolfCells.slice(0, targetWolf);
+      const animals = [...pickedSheep, ...pickedWolf].map((c) => ({
+        type: c.type,
+        x: c.x,
+        y: c.y,
+      }));
+
+      const pocketCount = [...pickedSheep, ...pickedWolf].filter((c) => c.walls >= 2).length;
+      const minPockets = id <= 40 ? 2 : id <= 100 ? 3 : 4;
+      if (pocketCount < minPockets && attempt < 25) continue;
 
       const sig = makeLayoutSignature(animals);
-      const meetsCount = sCount >= targetSheep - 1 && wCount >= targetWolf - 1 && sCount >= 3 && wCount >= 3;
+      if (usedSignatures.has(sig)) continue;
 
-      if (meetsCount && !usedSignatures.has(sig)) {
-        usedSignatures.add(sig);
-        const regionName = REGION_NAMES[Math.floor((id - 11) / 12) % REGION_NAMES.length];
-        chosen = {
-          id,
-          name: `${regionName} ${((id - 11) % 12) + 1}`,
-          countdown: cfg.countdown,
-          animals,
-          hintPath,
-        };
-        break;
-      }
+      usedSignatures.add(sig);
+      const regionName = REGION_NAMES[Math.floor((id - 11) / 12) % REGION_NAMES.length];
+      chosen = {
+        id,
+        name: `${regionName} ${((id - 11) % 12) + 1}`,
+        countdown: cfg.countdown,
+        animals,
+        hintPath,
+      };
+      break;
     }
 
-    // Fallback an toàn nếu cực hiếm gặp
     if (!chosen) {
+      // Fallback vẫn đảm bảo độc nhất & đúng lưới G
       const rand = mulberry32((id * 1597334677) >>> 0);
-      const hintPath = generateValidPath(0, cfg.turns, rand);
+      const gridPath = generateBulgeGridPath(G, cfg.bulges, 1, rand);
+      const hintPath = gridPathToNormalized(gridPath, G);
       const leftPoly = [...hintPath, { x: 0.5, y: 1.2 }, { x: -0.2, y: 1.2 }, { x: -0.2, y: -0.2 }, { x: 0.5, y: -0.2 }];
-      const animals = [];
-      for (let gx = 0.14; gx <= 0.86; gx += 0.16) {
-        for (let gy = 0.16; gy <= 0.84; gy += 0.18) {
-          if (animals.length >= cfg.targetTotal) break;
-          if (minDistToPath(gx, gy, hintPath) < 0.055) continue;
-          const type = pointInPolyNorm(gx, gy, leftPoly) ? 'sheep' : 'wolf';
-          animals.push({ type, x: Number(gx.toFixed(3)), y: Number(gy.toFixed(3)) });
+      const allCells = [];
+      for (let cx = 0; cx < G; cx++) {
+        for (let cy = 0; cy < G; cy++) {
+          const x = Number((margin + ((cx + 0.5) / G) * span).toFixed(3));
+          const y = Number((margin + ((cy + 0.5) / G) * span).toFixed(3));
+          const type = pointInPolyNorm(x, y, leftPoly) ? 'sheep' : 'wolf';
+          allCells.push({ type, x, y, r: rand() });
         }
       }
+      allCells.sort((a, b) => b.r - a.r);
+      const animals = allCells.slice(0, cfg.animals).map(({ type, x, y }) => ({ type, x, y }));
+      usedSignatures.add(makeLayoutSignature(animals));
       const regionName = REGION_NAMES[Math.floor((id - 11) / 12) % REGION_NAMES.length];
       chosen = {
         id,

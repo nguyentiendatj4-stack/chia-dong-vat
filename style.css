@@ -677,7 +677,7 @@ html, body {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 128px;
+  max-height: 145px;
   object-fit: cover;
 }
 

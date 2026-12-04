@@ -596,7 +596,7 @@ class AnimalDivideGame {
 
     this.resultRibbon.textContent = 'CHIẾN THẮNG';
     this.resultRibbon.classList.remove('lose', 'warn');
-    this.resultArtImg.src = 'icons/result-win.svg';
+    this.resultArtImg.src = 'icons/result-win.jpg';
     this.resultArtImg.alt = 'Chiến thắng qua màn';
 
     this.resultTitle.textContent = `Qua Màn ${level.id}!`;
@@ -623,21 +623,21 @@ class AnimalDivideGame {
     if (reason === 'wrong_side') {
       this.resultRibbon.textContent = 'ĐỔI NGƯỢC RỒI';
       this.resultRibbon.classList.add('warn');
-      this.resultArtImg.src = 'icons/result-wrong-side.svg';
+      this.resultArtImg.src = 'icons/result-wrong-side.jpg';
       this.resultArtImg.alt = 'Chia nhầm chuồng';
       this.resultTitle.textContent = 'Ngược chuồng rồi!';
       this.resultDesc.textContent = 'Nhớ đưa Cừu sang bên Trái và Sói sang bên Phải nhé!';
     } else if (reason === 'eaten') {
       this.resultRibbon.textContent = 'THỬ LẠI NHÉ';
       this.resultRibbon.classList.add('lose');
-      this.resultArtImg.src = 'icons/result-eaten.svg';
+      this.resultArtImg.src = 'icons/result-eaten.jpg';
       this.resultArtImg.alt = 'Sói đã ăn mất cừu';
       this.resultTitle.textContent = 'Cừu bị ăn mất rồi!';
       this.resultDesc.textContent = 'Vẫn còn Sói ở cùng phía với Cừu. Hãy vẽ lại khéo hơn nhé!';
     } else {
       this.resultRibbon.textContent = 'THỬ LẠI NHÉ';
       this.resultRibbon.classList.add('lose');
-      this.resultArtImg.src = 'icons/result-wrong-side.svg';
+      this.resultArtImg.src = 'icons/result-wrong-side.jpg';
       this.resultArtImg.alt = 'Chưa tách đúng chuồng';
       this.resultTitle.textContent = 'Chưa tách đúng chuồng!';
       this.resultDesc.textContent = 'Đảm bảo toàn bộ Cừu ở bên Trái và toàn bộ Sói ở bên Phải.';

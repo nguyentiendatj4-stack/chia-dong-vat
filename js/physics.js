@@ -210,9 +210,9 @@ export class PhysicsWorld {
 
     if (this.ropeNodes.length < 2) return { sheepEaten: false };
 
-    // 1. Co ngắn chiều dài đốt dây dần dần (hiệu ứng dây thun kéo thẳng lùa động vật!)
+    // 1. Co ngắn chiều dài đốt dây nhanh & dứt khoát để lùa động vật trong 3s
     if (this.segLen > this.minSegLen) {
-      const shrinkSpeed = Math.max(0.8, (this.segLen - this.minSegLen) * 2.4);
+      const shrinkSpeed = Math.max(1.6, (this.segLen - this.minSegLen) * 4.2);
       this.segLen = Math.max(this.minSegLen, this.segLen - shrinkSpeed * dt);
     }
 
@@ -248,8 +248,8 @@ export class PhysicsWorld {
     const aliveSheep = this.animals.filter((a) => a.type === 'sheep' && a.alive);
     const wolves = this.animals.filter((a) => a.type === 'wolf' && a.alive);
 
-    // Chỉ cho Sói lao mạnh sau khi dây đã co được một chút (0.25s) để nhìn rõ pha kéo dây
-    const chaseFactor = clamp((this.time - 0.15) / 0.5, 0.25, 1);
+    // Tăng tốc độ di chuyển ngay sau khi vẽ xong
+    const chaseFactor = clamp((this.time - 0.05) / 0.25, 0.45, 1);
 
     for (const a of this.animals) {
       if (!a.alive) continue;
@@ -276,9 +276,9 @@ export class PhysicsWorld {
           const dy = target.y - a.y;
           const d = Math.hypot(dx, dy) || 1;
           a.lungeTimer += dt;
-          // Nhịp húc mạnh hơn định kỳ giống sói đang lao vào dây
-          const lunge = 1 + 0.35 * Math.max(0, Math.sin(a.lungeTimer * 6));
-          const speed = (target.side === a.side ? 235 : 175) * chaseFactor * lunge;
+          // Nhịp húc mạnh & dồn dập hơn
+          const lunge = 1 + 0.38 * Math.max(0, Math.sin(a.lungeTimer * 8));
+          const speed = (target.side === a.side ? 330 : 255) * chaseFactor * lunge;
           ax = (dx / d) * speed;
           ay = (dy / d) * speed;
           if (Math.abs(dx) > 4) a.facing = dx >= 0 ? 1 : -1;
@@ -304,20 +304,20 @@ export class PhysicsWorld {
           const dx = a.x - nearestWolf.x;
           const dy = a.y - nearestWolf.y;
           const d = Math.hypot(dx, dy) || 1;
-          const fleeSpeed = sameSideThreat ? 145 : 75;
+          const fleeSpeed = sameSideThreat ? 200 : 115;
           ax = (dx / d) * fleeSpeed;
           ay = (dy / d) * fleeSpeed;
           if (Math.abs(dx) > 4) a.facing = dx >= 0 ? 1 : -1;
         } else {
           // Đi dạo nhẹ nhàng khi an toàn
-          ax = Math.cos(this.time * 1.4 + a.id * 2.1) * 18;
-          ay = Math.sin(this.time * 1.7 + a.id * 1.3) * 18;
+          ax = Math.cos(this.time * 1.8 + a.id * 2.1) * 26;
+          ay = Math.sin(this.time * 2.1 + a.id * 1.3) * 26;
         }
       }
 
-      // Hòa vận tốc mượt
-      a.vx = a.vx * 0.84 + ax * 0.16;
-      a.vy = a.vy * 0.84 + ay * 0.16;
+      // Hòa vận tốc mượt và nhanh nhạy hơn
+      a.vx = a.vx * 0.78 + ax * 0.22;
+      a.vy = a.vy * 0.78 + ay * 0.22;
       a.x += a.vx * dt;
       a.y += a.vy * dt;
 

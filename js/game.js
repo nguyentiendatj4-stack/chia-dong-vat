@@ -287,8 +287,8 @@ class AnimalDivideGame {
     this.showHint = false;
     this.btnHint.classList.remove('active');
 
-    this.simTotalTime = level.countdown || 5;
-    this.simTimeLeft = this.simTotalTime;
+    this.simTotalTime = 3;
+    this.simTimeLeft = 3;
     this.lastShownSecond = -1;
     this.loseDelayTimer = 0;
 
@@ -576,8 +576,8 @@ class AnimalDivideGame {
     this.drawPath = [];
 
     const level = LEVELS[this.currentLevelIdx];
-    this.simTotalTime = level.countdown || 5;
-    this.simTimeLeft = this.simTotalTime;
+    this.simTotalTime = 3;
+    this.simTimeLeft = 3;
     this.lastShownSecond = Math.ceil(this.simTimeLeft);
     this.countdownBadge.textContent = String(this.lastShownSecond);
     this.ringProgress.style.strokeDashoffset = '0';
@@ -611,7 +611,7 @@ class AnimalDivideGame {
       if (this.phase === 'win') {
         this.resultOverlay.classList.remove('hidden');
       }
-    }, 550);
+    }, 350);
   }
 
   triggerLose(reason) {
@@ -675,7 +675,7 @@ class AnimalDivideGame {
       this.countSheepEl.textContent = String(aliveSheep);
 
       if (sheepEaten && this.loseDelayTimer === 0) {
-        this.loseDelayTimer = 0.85;
+        this.loseDelayTimer = 0.55;
       }
 
       if (this.loseDelayTimer > 0) {

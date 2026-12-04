@@ -71,6 +71,11 @@
             </svg>
             <span id="progress-text">0/199</span>
           </div>
+          <button id="btn-home" class="hud-circle-btn" title="Màn hình chính" aria-label="Màn hình chính">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path>
+            </svg>
+          </button>
           <button id="btn-sound" class="hud-circle-btn" title="Bật/Tắt âm thanh" aria-label="Âm thanh">
             <svg id="icon-sound-on" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -201,6 +206,35 @@
         <span class="dock-text">Chơi lại</span>
       </button>
     </footer>
+  </div>
+
+  <!-- MÀN HÌNH CHÀO (START SCREEN) VỚI BACKGROUND SÓI ĐUỔI CỪU & NÚT PLAY -->
+  <div id="start-screen" class="start-screen">
+    <div class="start-backdrop"></div>
+    <div class="start-content">
+      <div class="start-title-block">
+        <span class="start-pill">199 MÀN GIẢI ĐỐ</span>
+        <h1 class="start-title">CHIA ĐỘNG VẬT</h1>
+        <p class="start-tagline">Vẽ dây ngăn Sói · Bảo vệ đàn Cừu!</p>
+      </div>
+
+      <div class="start-bottom-block">
+        <div id="start-progress-pill" class="start-progress-pill">
+          <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span id="start-progress-text">Đã vượt qua 0 / 199 màn</span>
+        </div>
+
+        <button id="btn-play" class="play-btn" type="button">
+          <span class="play-gloss"></span>
+          <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 4.8c0-1.1 1.2-1.8 2.2-1.2l11 6.7c.9.5.9 1.9 0 2.4l-11 6.7c-1 .6-2.2-.1-2.2-1.2V4.8z"/>
+          </svg>
+          <span>PLAY</span>
+        </button>
+      </div>
+    </div>
   </div>
 
   <script type="module" src="js/game.js"></script>

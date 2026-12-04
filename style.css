@@ -881,17 +881,189 @@ html, body {
     padding: 2px 5px;
   }
   .hud-progress-chip {
-    padding: 4px 8px;
-    font-size: 0.74rem;
+    padding: 4px 7px;
+    font-size: 0.72rem;
     gap: 3px;
   }
+  .hud-right-group {
+    gap: 4px;
+  }
   .hud-circle-btn {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
+  }
+  .hud-circle-btn .icon-sm {
+    width: 15px;
+    height: 15px;
   }
   .dock-btn {
     padding: 8px 6px;
     font-size: 0.75rem;
     gap: 4px;
   }
+}
+
+/* =========================================================
+   MÀN HÌNH CHÀO (START SCREEN) — BACKGROUND SÓI ĐUỔI CỪU & PLAY
+   ========================================================= */
+.start-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  overflow: hidden;
+  background: #67c4f7;
+  animation: fadeIn 0.25s ease;
+}
+
+.start-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(14, 116, 144, 0.16) 0%, rgba(255, 255, 255, 0) 32%, rgba(255, 255, 255, 0) 68%, rgba(20, 83, 45, 0.36) 100%),
+    url('icons/start-bg.jpg') center center / cover no-repeat;
+  transform: scale(1.02);
+}
+
+.start-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 480px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding:
+    max(68px, calc(env(safe-area-inset-top) + 26px))
+    24px
+    max(44px, calc(env(safe-area-inset-bottom) + 28px));
+  text-align: center;
+}
+
+.start-title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.start-pill {
+  display: inline-block;
+  background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%);
+  color: #78350f;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  padding: 5px 16px;
+  border-radius: 999px;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 5px 14px rgba(120, 53, 15, 0.25);
+}
+
+.start-title {
+  font-size: clamp(2.15rem, 9.5vw, 3rem);
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  -webkit-text-stroke: 7px #1e3a5f;
+  paint-order: stroke fill;
+  text-shadow: 0 8px 0 #1e3a5f, 0 14px 24px rgba(15, 23, 42, 0.35);
+}
+
+.start-tagline {
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.34);
+  backdrop-filter: blur(6px);
+  padding: 5px 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.start-bottom-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.start-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  color: #15803d;
+  font-size: 0.86rem;
+  font-weight: 900;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+}
+
+.play-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 228px;
+  padding: 16px 40px;
+  border-radius: 999px;
+  border: 4px solid #ffffff;
+  background: linear-gradient(180deg, #4ade80 0%, #22c55e 48%, #16a34a 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1.65rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  text-shadow: 0 3px 0 #15803d;
+  box-shadow:
+    0 8px 0 #15803d,
+    0 16px 32px rgba(21, 128, 61, 0.45);
+  animation: playPulse 1.8s ease-in-out infinite;
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+
+.play-gloss {
+  position: absolute;
+  top: 4px;
+  left: 16px;
+  right: 16px;
+  height: 44%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.play-icon {
+  width: 28px;
+  height: 28px;
+  filter: drop-shadow(0 2px 0 #15803d);
+}
+
+.play-btn:hover {
+  filter: brightness(1.06);
+}
+
+.play-btn:active {
+  animation: none;
+  transform: translateY(5px);
+  box-shadow: 0 3px 0 #15803d, 0 8px 18px rgba(21, 128, 61, 0.35);
+}
+
+@keyframes playPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
 }

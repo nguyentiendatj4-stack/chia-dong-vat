@@ -48,9 +48,15 @@ class AnimalDivideGame {
     this.btnClear = document.getElementById('btn-clear');
     this.btnHint = document.getElementById('btn-hint');
     this.btnReset = document.getElementById('btn-reset');
+    this.btnHome = document.getElementById('btn-home');
     this.btnSound = document.getElementById('btn-sound');
     this.iconSoundOn = document.getElementById('icon-sound-on');
     this.iconSoundOff = document.getElementById('icon-sound-off');
+
+    // Start Screen DOM
+    this.startScreen = document.getElementById('start-screen');
+    this.btnPlay = document.getElementById('btn-play');
+    this.startProgressText = document.getElementById('start-progress-text');
 
     this.renderer = new GameRenderer(this.canvas, 600);
     this.world = new PhysicsWorld(this.renderer.arena);
@@ -107,6 +113,9 @@ class AnimalDivideGame {
 
   updateProgressUI() {
     this.progressText.textContent = `${this.completedLevels.size}/${LEVELS.length}`;
+    if (this.startProgressText) {
+      this.startProgressText.textContent = `Đã vượt qua ${this.completedLevels.size} / ${LEVELS.length} màn`;
+    }
   }
 
   updateDrawButtons() {
@@ -136,6 +145,17 @@ class AnimalDivideGame {
           this.undoSegment();
         }
       }
+    });
+
+    this.btnPlay.addEventListener('click', () => {
+      sound.ensureContext();
+      sound.playSnap();
+      this.startScreen.classList.add('hidden');
+    });
+
+    this.btnHome.addEventListener('click', () => {
+      this.updateProgressUI();
+      this.startScreen.classList.remove('hidden');
     });
 
     this.btnUndo.addEventListener('click', () => this.undoSegment());
@@ -303,6 +323,7 @@ class AnimalDivideGame {
   onPointerDown(e) {
     if (this.phase !== 'drawing') return;
     if (!this.levelsOverlay.classList.contains('hidden')) return;
+    if (!this.startScreen.classList.contains('hidden')) return;
 
     const pos = this.getCanvasPos(e);
     const { topPost, bottomPost } = this.renderer;
